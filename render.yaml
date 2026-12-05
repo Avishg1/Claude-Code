@@ -1,0 +1,25 @@
+# הגדרת אירוח ב-Render לאתר חיפוש הפריטים ב-eBay (check-ebay)
+# המפתחות של eBay מוזנים באתר של Render בלבד ולא נשמרים כאן.
+services:
+  - type: web
+    name: ebay-item-scanner
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: echo "no dependencies"
+    startCommand: 'cd "ש-ב/שיעור 1/claude-analyst-practice/check-ebay" && python ebay_scanner.py --serve --public --host 0.0.0.0'
+    healthCheckPath: /healthz
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "ש-ב/שיעור 1/claude-analyst-practice/check-ebay/**"
+        - render.yaml
+    envVars:
+      - key: EBAY_CLIENT_ID
+        sync: false
+      - key: EBAY_CLIENT_SECRET
+        sync: false
+      - key: PUBLIC_MODE
+        value: "true"
+      - key: PYTHONUNBUFFERED
+        value: "1"

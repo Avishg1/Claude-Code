@@ -1,0 +1,5 @@
+config.env
+data/
+reports/
+logs/
+__pycache__/
