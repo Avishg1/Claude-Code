@@ -6,8 +6,8 @@
 <title>דשבורד מכירות 2026</title>
 <style>
 :root{color-scheme:light dark}
-body{margin:0;background:var(--color-bg);}
-.sd-page{padding:24px max(4vw,16px);max-width:1240px;margin:0 auto}
+body{margin:0;background:#141416;}
+.sd-page{max-width:1240px;margin:0 auto}
 :root{--color-fg:#1b1b1f;--color-fg-muted:#5f6068;--color-bg:#f6f6f4;--color-panel:#ffffff;--color-border-line:#e2e2de;--color-ok:#1d8a4e;--color-bad:#c4352b;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
 --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
@@ -17,8 +17,14 @@ body{margin:0;background:var(--color-bg);}
 @media (prefers-color-scheme:dark){:root{--color-fg:#ececea;--color-fg-muted:#a3a39d;--color-bg:#18181a;--color-panel:#222225;--color-border-line:#36363a;--color-ok:#4cc184;--color-bad:#ff7a6e;
 --cds-chart-grid:#303034;--cds-chart-muted:#55555a;--cds-chart-reference:#7d7d78;--cds-text-secondary:#a3a39d;--cds-surface-popover:#2a2a2e;--cds-border:#3d3d42;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5)}}
 .dash-select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:8px;background-color:var(--color-panel);color:var(--color-fg)}
-.sd-source{font-size:12px;color:var(--color-fg-muted);margin-top:8px}
+.sd-source{font-size:12px;color:var(--color-fg-muted);margin:0;padding:0 clamp(16px,3vw,32px) 24px}
 
+#dash-root#dash-root{color-scheme:dark;--dash-gutter:0;background:#141416;
+--color-fg:#ececea;--color-fg-muted:#a3a39d;--color-bg:#1b1b1e;--color-panel:#222226;--color-border-line:#34343a;--color-ok:#4cc184;--color-warn:#e8b14a;--color-bad:#ff7a6e;
+--cds-chart-grid:#2e2e33;--cds-chart-muted:#4f4f56;--cds-chart-axis:#55555c;--cds-chart-reference:#7d7d78;--cds-text-secondary:#a3a39d;
+--cds-surface-popover:#2a2a2f;--cds-border:#3d3d43;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.55)}
+.sd{background:#141416;padding:clamp(16px,3vw,32px);min-height:100vh}
+.sd .dash-select{background-color:#222226;color:#ececea;border-color:#3d3d43}
 .sd{direction:rtl;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
 .sd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--cds-gap-md)}
 .sd-head>div{min-width:0;flex:1 1 320px}
@@ -30,7 +36,6 @@ body{margin:0;background:var(--color-bg);}
 .sd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
 .sd-k-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .sd-k-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:4px;line-height:1.2}
-.sd-k-val{direction:ltr;unicode-bidi:isolate;text-align:right}
 .sd-k-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px}
 .sd .good{color:var(--color-ok)}
 .sd .bad{color:var(--color-bad)}
@@ -57,6 +62,7 @@ button.sd-row:hover,button.sd-row:focus-visible{background:var(--color-bg)}
 .sd table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
 .sd th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);text-align:start;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
 .sd td{padding:8px;border-bottom:1px solid var(--color-border-line)}
+.sd-k-val{direction:ltr;unicode-bidi:isolate;text-align:right}
 .sd td.n,.sd th.n{text-align:left;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sd details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .sd details ul{margin:6px 0 0;padding-inline-start:18px}
@@ -64,7 +70,7 @@ button.sd-row:hover,button.sd-row:focus-visible{background:var(--color-bg)}
 </style>
 </head>
 <body>
-<div class="sd-page">
+<div id="dash-root" class="sd-page">
 <div class="sd" dir="rtl" lang="he" data-read>
   <header class="sd-head" id="top">
     <div>
@@ -117,9 +123,15 @@ button.sd-row:hover,button.sd-row:focus-visible{background:var(--color-bg)}
 
   <div class="sd-grid">
     <section class="sd-card" id="weekday-card">
-      <h2 class="sd-h">הכנסה ממוצעת ליום, לפי יום בשבוע</h2>
-      <p class="sd-note">ממוצע על פני כל הימים מאותו סוג בשנה.</p>
-      <div class="sd-rows" data-draw="weekday" data-source="weekday"></div>
+      <h2 class="sd-h">מכירות לפי יום בשבוע</h2>
+      <p class="sd-note">הכנסה ממוצעת ליום, מחולקת לפי מוצר. ממוצע על פני כל הימים מאותו סוג בשנה.</p>
+      <div class="sd-legend" id="wd-legend">
+        <span><i class="sd-sw"></i>הפוך</span>
+        <span><i class="sd-sw"></i>אייס קפה</span>
+        <span><i class="sd-sw"></i>מאצ'ה לאטה</span>
+        <span><i class="sd-sw"></i>קרואסון</span>
+      </div>
+      <div class="sd-fig" data-draw="weekday" data-source="weekday weekday_product"></div>
     </section>
     <section class="sd-card" id="products-table-card">
       <h2 class="sd-h">מוצרים</h2>
@@ -279,6 +291,31 @@ window.dash = (() => {
     }
   });
 
+  dash.calc('weekday_product', {
+    inputs: ['sales'],
+    title: 'הכנסה ממוצעת לפי יום בשבוע ומוצר',
+    description: 'סך ההכנסה של כל מוצר בכל יום בשבוע חלקי מספר התאריכים מאותו יום, לסניף שנבחר או לכל הרשת.',
+    fn: (sales) => {
+      const b = dash.params().branch || '';
+      const order = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+      const rev = {}, dates = {};
+      const prods = new Set();
+      for (const r of sales) {
+        if (b && r.branch !== b) continue;
+        const k = r.weekday + '|' + r.product;
+        prods.add(r.product);
+        rev[k] = (rev[k] || 0) + ((r.revenue === null || r.revenue === '') ? 0 : +r.revenue);
+        (dates[r.weekday] = dates[r.weekday] || new Set()).add(r.date);
+      }
+      const out = [];
+      for (const w of order) {
+        if (!dates[w]) continue;
+        for (const p of prods) out.push({weekday: w, product: p, avg_rev: Math.round((rev[w + '|' + p] || 0) / dates[w].size)});
+      }
+      return out;
+    }
+  });
+
   dash.calc('products', {
     inputs: ['sales'],
     title: 'סיכום מוצרים',
@@ -430,23 +467,46 @@ window.dash = (() => {
   });
 
   dash.draw('weekday', (el) => {
-    const s = dash.data('weekday');
-    if (s.status !== 'ok' || !s.data || !s.data.length) { failMsg(el, s); return; }
+    const s = dash.data('weekday'), sp = dash.data('weekday_product');
+    if (s.status !== 'ok' || sp.status !== 'ok' || !s.data || !s.data.length || !sp.data) { failMsg(el, s.status === 'ok' ? sp : s); return; }
+    el.replaceChildren();
+    const days = s.data.map((d) => d.weekday);
+    const W = Math.max(el.clientWidth || 500, 260), H = 280, mg = {t: 24, r: 10, b: 28, l: 48};
+    const x = d3.scaleBand([...days].reverse(), [mg.l, W - mg.r]).padding(0.28);
     const max = d3.max(s.data, (d) => d.avg_rev);
+    const y = d3.scaleLinear([0, max * 1.12], [H - mg.b, mg.t]).nice();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'הכנסה ממוצעת ליום לפי יום בשבוע ומוצר');
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', mg.l - 8).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => '₪' + short(d));
+    svg.append('g').selectAll('text').data(days).join('text').attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d);
     const top = s.data.find((d) => d.avg_rev === max);
-    el.replaceChildren(...s.data.map((d) => {
-      const row = document.createElement('div'); row.className = 'sd-row sd-wrow';
-      const name = document.createElement('span'); name.textContent = d.weekday;
-      const track = document.createElement('span'); track.className = 'sd-track';
-      const bar = document.createElement('span'); bar.className = 'sd-bar'; bar.style.display = 'block';
-      bar.style.width = (d.avg_rev / max * 100) + '%';
-      bar.style.background = d === top ? dash.colors[0] : 'var(--cds-chart-muted)';
-      track.append(bar);
-      const v = document.createElement('span'); v.className = 'sd-num'; v.textContent = shekel(d.avg_rev);
-      v.dataset.source = 'weekday'; v.dataset.field = 'avg_rev'; v.dataset.where = 'weekday=' + d.weekday;
-      row.append(name, track, v);
-      return row;
-    }));
+    for (const day of days) {
+      let acc = 0;
+      PRODUCTS.forEach((p, i) => {
+        const v = (sp.data.find((d) => d.weekday === day && d.product === p) || {avg_rev: 0}).avg_rev;
+        svg.append('rect').attr('x', x(day)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v)))
+          .style('fill', dash.colors[i % dash.colors.length]).style('opacity', day === top.weekday ? 1 : 0.72);
+        acc += v;
+      });
+      const tot = s.data.find((d) => d.weekday === day).avg_rev;
+      svg.append('text').attr('x', x(day) + x.bandwidth() / 2).attr('y', y(tot) - 6).attr('text-anchor', 'middle')
+        .style('fill', 'var(--color-fg)').style('font-weight', day === top.weekday ? 700 : 500).text(W < 420 ? short(tot) : shekel(tot));
+    }
+    const tip = d3.select(el).append('div').attr('class', 'sd-tip').style('display', 'none');
+    svg.append('g').selectAll('rect').data(days).join('rect').attr('x', (d) => x(d) - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', mg.t).attr('height', H - mg.t - mg.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, day) => {
+        tip.style('display', null).selectAll('*').remove();
+        tip.append('div').style('font-weight', 600).text('יום ' + day + ': ' + shekel(s.data.find((d) => d.weekday === day).avg_rev));
+        PRODUCTS.forEach((p, i) => {
+          const v = (sp.data.find((d) => d.weekday === day && d.product === p) || {avg_rev: 0}).avg_rev;
+          const row = tip.append('div');
+          row.append('span').attr('class', 'sd-sw').style('background', dash.colors[i % dash.colors.length]).style('margin-inline-end', '6px');
+          row.append('span').text(p + ': ' + shekel(v));
+        });
+        const px = (x(day) + x.bandwidth() / 2) / W * el.clientWidth;
+        tip.style('left', Math.min(Math.max(px - 80, 0), el.clientWidth - 170) + 'px').style('top', '0px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
   });
 
   dash.draw('prodtable', (el) => {
@@ -468,7 +528,7 @@ window.dash = (() => {
     });
     document.querySelectorAll('#card-share').forEach((c) => { c.hidden = !b; });
     document.querySelectorAll('#monthly-note').forEach((n) => { n.hidden = !b; });
-    document.querySelectorAll('#prod-legend .sd-sw').forEach((sw, i) => { sw.style.background = dash.colors[i % dash.colors.length]; });
+    document.querySelectorAll('#prod-legend, #wd-legend').forEach((lg) => lg.querySelectorAll('.sd-sw').forEach((sw, i) => { sw.style.background = dash.colors[i % dash.colors.length]; }));
     const st = dash.data('kpi').status;
     if (st !== 'loading') document.querySelectorAll('.dash-skeleton').forEach((e) => e.classList.remove('dash-skeleton'));
   });
